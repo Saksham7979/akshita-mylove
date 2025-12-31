@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Akshita 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+color:#fff;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+position:relative;
+}
+.card {
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(12px);
+padding:clamp(20px,5vw,35px);
+border-radius:22px;
+width:clamp(280px,80%,450px);
+box-shadow:0 25px 45px rgba(0,0,0,0.25);
+text-align:center;
+animation:fadeIn 1.5s ease;
+position:relative;
+z-index:2;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+h1 { font-size:clamp(1.8rem,5vw,2.5rem); margin-bottom:12px; }
+#countdown { font-size:clamp(1rem,4vw,1.3rem); margin-bottom:16px; font-weight:bold; }
+p#story { font-size:clamp(1rem,3.5vw,1.15rem); line-height:1.6; margin-bottom:16px; min-height:180px; }
+.memories { margin-top:18px; text-align:left; font-size:clamp(0.9rem,3vw,1rem); }
+.memories span { display:block; margin-bottom:8px; }
+.heart { font-size:clamp(2rem,6vw,2.4rem); margin-bottom:12px; animation:beat 1s infinite; }
+@keyframes beat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.25);} }
+button {
+margin-top:12px;
+padding:clamp(8px,2vw,12px) clamp(15px,4vw,20px);
+border:none;
+border-radius:20px;
+background:#fff;
+color:#d63384;
+font-size:clamp(0.9rem,3vw,1rem);
+cursor:pointer;
+transition:transform 0.2s;
+}
+button:hover { transform:scale(1.05); }
+footer { margin-top:20px; font-size:clamp(0.75rem,2.5vw,0.85rem); opacity:0.9; }
+.heart-fall { position:absolute; font-size:1.2rem; animation:fall linear infinite; z-index:1; pointer-events:none; }
+@keyframes fall { 0%{transform:translateY(-50px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(360deg);opacity:0;} }
+.typing span{opacity:0;display:inline-block;animation:typing 0.03s forwards;}
+@keyframes typing{to{opacity:1;}}
+.firework{position:absolute;width:8px;height:8px;background:#fff;border-radius:50%;opacity:0.9;pointer-events:none;z-index:3;}
+.popup{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-size:clamp(1.5rem,5vw,2rem);background: rgba(255,255,255,0.25);padding: clamp(15px,4vw,25px);border-radius:15px;display:none;z-index:4;animation: popupAppear 1s ease forwards;text-align:center;}
+@keyframes popupAppear { 0%{transform:translate(-50%,-60%);opacity:0;}100%{transform:translate(-50%,-50%);opacity:1;} }
+@keyframes heartbeat{0%,100%{transform:translate(-50%,-50%) scale(1);}25%{transform:translate(-50%,-50%) scale(1.1);}50%{transform:translate(-50%,-50%) scale(1.2);}75%{transform:translate(-50%,-50%) scale(1.1);}}
+.popup.heartbeat{animation:heartbeat 1s infinite;}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="heart">💖</div>
+<h1>Happy New Year Akshita 💖</h1>
+<div id="countdown">Loading countdown...</div>
+
+<p id="story" class="typing">
+We met last December,<br>
+started talking on your birthday — 2nd Feb 🎂<br>
+Somewhere along the way, we just clicked ✨<br>
+On April 27, we became us 💕<br>
+1st June — our first kiss 💋<br>
+28 Nov & 30 Nov — special memories 🌸<br>
+I love Akshuuu 😘😘😘<br>
+Every moment with you is magical, and you make me so happy 😍<br>
+I can’t wait for all the adventures we’ll share this year 💖
+</p>
+
+<div class="memories">
+<span>💋 <b>1st June</b> — our first kiss</span>
+<span>💫 <b>28 November</b> — a special day</span>
+<span>🌸 <b>30 November</b> — another special day</span>
+</div>
+
+<div id="musicContainer" style="margin-top:16px;">
+<button id="playBtn">💖 Tap to play our song 💖</button>
+<iframe id="spotifyPlayer"
+src="https://open.spotify.com/embed/track/0ojpEubhy4JNeVftmVuiN7"
+width="100%"
+max-width="400"
+height="80"
+frameborder="0"
+allowtransparency="true"
+allow="encrypted-media"
+style="display:none; margin-top:12px; border-radius:12px;">
+</iframe>
+</div>
+
+<footer>Made with lots of love 💗</footer>
+</div>
+
+<div id="popup" class="popup">I love you Akshita 💗</div>
+
+<script>
+const colors=['#ff9a9e','#fad0c4','#fbc2eb','#a6c1ee','#ffc1e3'];
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart-fall');
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(Math.random()*20+10)+'px';
+heart.style.color=colors[Math.floor(Math.random()*colors.length)];
+heart.innerText='💖';
+heart.style.animationDuration=(Math.random()*3+3)+'s';
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,300);
+
+const playBtn=document.getElementById('playBtn');
+const spotifyPlayer=document.getElementById('spotifyPlayer');
+playBtn.addEventListener('click',()=>{
+spotifyPlayer.style.display='block';
+spotifyPlayer.src=spotifyPlayer.src;
+playBtn.style.display='none';
+});
+
+const countdownEl=document.getElementById('countdown');
+const popup=document.getElementById('popup');
+let nextYear=new Date().getFullYear()+1;
+const target=new Date(`Jan 1, ${nextYear} 00:00:00`).getTime();
+
+function updateCountdown(){
+const now=new Date().getTime();
+const distance=target-now;
+if(distance<0){ countdownEl.innerText="Happy New Year! 🎉"; launchFireworks(); return;}
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds=Math.floor((distance%(1000*60))/1000);
+countdownEl.innerText=`Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+setInterval(updateCountdown,1000); updateCountdown();
+
+function launchFireworks(){
+for(let i=0;i<80;i++){
+const firework=document.createElement('div');
+firework.classList.add('firework');
+firework.style.left=Math.random()*100+'vw';
+firework.style.top=Math.random()*100+'vh';
+firework.style.background=colors[Math.floor(Math.random()*colors.length)];
+firework.style.width=firework.style.height=(Math.random()*8+4)+'px';
+document.body.appendChild(firework);
+setTimeout(()=>firework.remove(),4000);
+}
+popup.style.display='block';
+popup.classList.add('heartbeat');
+}
+</script>
+</body>
+</html>
